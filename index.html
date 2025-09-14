@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMIT Student Portal</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4">
+
+        <!-- Logo -->
+        <div class="text-center mb-3">
+          <img src="https://student.saylaniwelfare.com/assets/logo.6lrMPvRL.png" 
+               alt="SMIT Logo" class="img-fluid" style="max-height: 90px;">
+          <h6 class="mt-2">Student Portal</h6>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-3 justify-content-center" id="loginTabs">
+          <li class="nav-item">
+            <a class="nav-link active" data-bs-toggle="tab" href="#login">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#createPassword">Create a Password</a>
+          </li>
+        </ul>
+
+        <!-- Card -->
+        <div class="card shadow-sm">
+          <div class="card-body tab-content">
+
+            <!-- Login Form -->
+            <div class="tab-pane fade show active" id="login">
+              <h6 class="fw-bold">Login</h6>
+              <p class="small text-muted">
+                Kindly provide the CNIC number and password used during SMIT course registration.
+              </p>
+              <form id="loginForm" action="dashboard.html" method="post">
+                <div class="mb-3">
+                  <label for="loginCnic" class="form-label">CNIC *</label>
+                  <input type="text" id="loginCnic" class="form-control" placeholder="Enter CNIC" required>
+                </div>
+                <div class="mb-3">
+                  <label for="loginPassword" class="form-label">Password *</label>
+                  <input type="password" id="loginPassword" class="form-control" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">LOGIN</button>
+                <div id="loginMsg" class="text-danger small mt-2"></div>
+              </form>
+            </div>
+
+            <!-- Create Password Form -->
+            <div class="tab-pane fade" id="createPassword">
+              <h6 class="fw-bold">Create a Password</h6>
+              <p class="small text-muted">
+                Kindly provide the CNIC number and DOB used during SMIT course registration.
+              </p>
+              <form id="createForm">
+                <div class="mb-3">
+                  <label for="newCnic" class="form-label">CNIC *</label>
+                  <input type="text" id="newCnic" class="form-control" placeholder="Enter CNIC" required>
+                </div>
+                <div class="mb-3">
+                  <label for="dob" class="form-label">DOB *</label>
+                  <input type="date" id="dob" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label for="newPassword" class="form-label">Password *</label>
+                  <input type="password" id="newPassword" class="form-control" placeholder="Enter New Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">SUBMIT</button>
+                <div id="createMsg" class="text-success small mt-2"></div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Teacher login -->
+        <div class="text-center mt-3">
+          <a href="#" class="btn btn-outline-secondary w-100">Login as teacher</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Create Password Form
+    document.getElementById("createForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let cnic = document.getElementById("newCnic").value;
+      let dob = document.getElementById("dob").value;
+      let password = document.getElementById("newPassword").value;
+
+      if(cnic && dob && password){
+        // save to localStorage
+        localStorage.setItem("userCnic", cnic);
+        localStorage.setItem("userDob", dob);
+        localStorage.setItem("userPassword", password);
+
+        document.getElementById("createMsg").innerText = "Password created successfully! You can now login.";
+        document.getElementById("createForm").reset();
+      }
+    });
+
+    // Login Form
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let cnic = document.getElementById("loginCnic").value;
+      let password = document.getElementById("loginPassword").value;
+
+      let savedCnic = localStorage.getItem("userCnic");
+      let savedPassword = localStorage.getItem("userPassword");
+
+      if(cnic === savedCnic && password === savedPassword){
+        window.location.href = "dashboard.html"; // redirect page
+      } else {
+        document.getElementById("loginMsg").innerText = "Invalid CNIC or Password!";
+      }
+    });
+  </script>
+</body>
+</html>

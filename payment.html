@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment | SMIT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #f9f9f9;
+    }
+    .sidebar {
+      height: 100vh;
+      background-color: #fff;
+      border-right: 1px solid #ddd;
+    }
+    .sidebar .nav-link {
+      color: #000;
+      padding: 15px;
+    }
+    .sidebar .nav-link.active {
+      background-color: #e9f1ff;
+      font-weight: 600;
+      color: #007bff;
+      border-left: 4px solid #0d6efd;
+    }
+
+    .sidebar .nav-link.active:hover {
+      color: #007bff;
+      border-left: 4px solid #0d6efd;
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      display: block;
+    }
+    .main {
+      padding: 20px;
+    }
+    .status-paid {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .copy-icon {
+      cursor: pointer;
+      color: #007bff;
+      margin-left: 5px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar button {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="col-md-2 sidebar p-3 ">
+    <div class="text-center mb-4">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRykP5BcrtdT6beduDpJiHEbhwpsL-myGqBg&s" alt="Logo" height="40">
+    </div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="dashboard.html"><i class="bi bi-house"></i> Dashboard</a>
+      <a class="nav-link" href="course.html"><i class="bi bi-book"></i> Courses</a>
+      <a class="nav-link" href="attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+      <a class="nav-link active" href="#"><i class="bi bi-cash-stack"></i> Payment</a>
+      <a class="nav-link" href="assignment.html"><i class="bi bi-journal"></i> Assignment</a>
+      <a class="nav-link" href="quiz.html"><i class="bi bi-question-circle"></i> Quiz</a>
+    </nav>
+    <div class=" pt-3 " style="margin-top: 98%;">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRykP5BcrtdT6beduDpJiHEbhwpsL-myGqBg&s"
+          class="rounded-circle" width="30" alt="User"> Syed Muhammad Ahmed
+      </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main flex-grow-1">
+    <div class="top-bar mb-4">
+      <h4>Payment</h4>
+      <div>
+        <button class="btn btn-outline-secondary btn-sm me-2">WEB AND MOBILE APP DEVELOPMENT</button>
+        <button class="btn btn-primary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+      </div>
+    </div>
+
+    <div class="alert alert-primary small">
+      Generate your payment voucher number by clicking Generate current month voucher button. Pay your pending
+      payment easily via mobile banking apps like EasyPaisa or JazzCash. Check the link below for payment instructions.
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Month</th>
+            <th>Amount</th>
+            <th>Due date</th>
+            <th>Voucher ID</th>
+            <th>1Bill Invoice</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aug 2025</td>
+            <td>Rs: 1000 /-</td>
+            <td>08-Aug-2025</td>
+            <td>202508407154 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td>10033303912521400141 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td><span class="status-paid">PAID</span></td>
+            <td><button class="btn btn-primary btn-sm">Click to pay</button></td>
+          </tr>
+          <tr>
+            <td>Jul 2025</td>
+            <td>Rs: 1000 /-</td>
+            <td>13-Jul-2025</td>
+            <td>202507407154 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td>10033303912519200194 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td><span class="status-paid">PAID</span></td>
+            <td><button class="btn btn-primary btn-sm">Click to pay</button></td>
+          </tr>
+          <tr>
+            <td>Jun 2025</td>
+            <td>Rs: 1000 /-</td>
+            <td>15-Jun-2025</td>
+            <td>202506407154 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td>10033303912516200979 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td><span class="status-paid">PAID</span></td>
+            <td><button class="btn btn-primary btn-sm">Click to pay</button></td>
+          </tr>
+          <tr>
+            <td>May 2025</td>
+            <td>Rs: 1000 /-</td>
+            <td>10-May-2025</td>
+            <td>202505407154 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td>10033303912512400402 <i class="bi bi-clipboard copy-icon" title="Copy"></i></td>
+            <td><span class="status-paid">PAID</span></td>
+            <td><button class="btn btn-primary btn-sm">Click to pay</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
